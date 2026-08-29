@@ -1,0 +1,36 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Dataset
+dataset/
+
+# Generated model files
+*.h5
+*.keras
+*.pkl
+
+# Keep final trained model
+!models/
+!models/best_cnn.keras
+
+# Large generated feature array
+X.npy
+
+# OS files
+.DS_Store
+Thumbs.db
