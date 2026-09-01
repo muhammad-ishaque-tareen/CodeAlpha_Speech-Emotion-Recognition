@@ -1,0 +1,228 @@
+{
+    "version": "V7_final",
+    "overall_accuracy_pct": 75.35,
+    "total_test_samples": 288,
+    "total_errors": 71,
+    "top_misclassifications": [
+        {
+            "true_emotion": "calm",
+            "predicted_as": "sad",
+            "count": 9,
+            "pct_of_true_class": 23.68
+        },
+        {
+            "true_emotion": "sad",
+            "predicted_as": "fearful",
+            "count": 7,
+            "pct_of_true_class": 18.42
+        },
+        {
+            "true_emotion": "happy",
+            "predicted_as": "surprised",
+            "count": 5,
+            "pct_of_true_class": 12.82
+        },
+        {
+            "true_emotion": "sad",
+            "predicted_as": "calm",
+            "count": 5,
+            "pct_of_true_class": 13.16
+        },
+        {
+            "true_emotion": "calm",
+            "predicted_as": "neutral",
+            "count": 4,
+            "pct_of_true_class": 10.53
+        },
+        {
+            "true_emotion": "fearful",
+            "predicted_as": "surprised",
+            "count": 4,
+            "pct_of_true_class": 10.26
+        },
+        {
+            "true_emotion": "surprised",
+            "predicted_as": "fearful",
+            "count": 4,
+            "pct_of_true_class": 10.26
+        },
+        {
+            "true_emotion": "angry",
+            "predicted_as": "disgust",
+            "count": 3,
+            "pct_of_true_class": 7.89
+        },
+        {
+            "true_emotion": "happy",
+            "predicted_as": "fearful",
+            "count": 3,
+            "pct_of_true_class": 7.69
+        },
+        {
+            "true_emotion": "calm",
+            "predicted_as": "fearful",
+            "count": 2,
+            "pct_of_true_class": 5.26
+        },
+        {
+            "true_emotion": "disgust",
+            "predicted_as": "angry",
+            "count": 2,
+            "pct_of_true_class": 5.26
+        },
+        {
+            "true_emotion": "disgust",
+            "predicted_as": "calm",
+            "count": 2,
+            "pct_of_true_class": 5.26
+        },
+        {
+            "true_emotion": "disgust",
+            "predicted_as": "surprised",
+            "count": 2,
+            "pct_of_true_class": 5.26
+        },
+        {
+            "true_emotion": "happy",
+            "predicted_as": "neutral",
+            "count": 2,
+            "pct_of_true_class": 5.13
+        },
+        {
+            "true_emotion": "neutral",
+            "predicted_as": "calm",
+            "count": 2,
+            "pct_of_true_class": 10.53
+        },
+        {
+            "true_emotion": "neutral",
+            "predicted_as": "sad",
+            "count": 2,
+            "pct_of_true_class": 10.53
+        },
+        {
+            "true_emotion": "sad",
+            "predicted_as": "disgust",
+            "count": 2,
+            "pct_of_true_class": 5.26
+        },
+        {
+            "true_emotion": "sad",
+            "predicted_as": "neutral",
+            "count": 2,
+            "pct_of_true_class": 5.26
+        },
+        {
+            "true_emotion": "calm",
+            "predicted_as": "surprised",
+            "count": 1,
+            "pct_of_true_class": 2.63
+        },
+        {
+            "true_emotion": "disgust",
+            "predicted_as": "fearful",
+            "count": 1,
+            "pct_of_true_class": 2.63
+        },
+        {
+            "true_emotion": "disgust",
+            "predicted_as": "happy",
+            "count": 1,
+            "pct_of_true_class": 2.63
+        },
+        {
+            "true_emotion": "fearful",
+            "predicted_as": "happy",
+            "count": 1,
+            "pct_of_true_class": 2.56
+        },
+        {
+            "true_emotion": "happy",
+            "predicted_as": "sad",
+            "count": 1,
+            "pct_of_true_class": 2.56
+        },
+        {
+            "true_emotion": "neutral",
+            "predicted_as": "happy",
+            "count": 1,
+            "pct_of_true_class": 5.26
+        },
+        {
+            "true_emotion": "sad",
+            "predicted_as": "surprised",
+            "count": 1,
+            "pct_of_true_class": 2.63
+        },
+        {
+            "true_emotion": "surprised",
+            "predicted_as": "disgust",
+            "count": 1,
+            "pct_of_true_class": 2.56
+        },
+        {
+            "true_emotion": "surprised",
+            "predicted_as": "sad",
+            "count": 1,
+            "pct_of_true_class": 2.56
+        }
+    ],
+    "per_class_summary": {
+        "angry": {
+            "support": 38,
+            "correct": 35,
+            "accuracy_pct": 92.11,
+            "primary_confusion": "disgust",
+            "confusion_count": 3
+        },
+        "calm": {
+            "support": 38,
+            "correct": 22,
+            "accuracy_pct": 57.89,
+            "primary_confusion": "sad",
+            "confusion_count": 9
+        },
+        "disgust": {
+            "support": 38,
+            "correct": 30,
+            "accuracy_pct": 78.95,
+            "primary_confusion": "angry",
+            "confusion_count": 2
+        },
+        "fearful": {
+            "support": 39,
+            "correct": 34,
+            "accuracy_pct": 87.18,
+            "primary_confusion": "surprised",
+            "confusion_count": 4
+        },
+        "happy": {
+            "support": 39,
+            "correct": 28,
+            "accuracy_pct": 71.79,
+            "primary_confusion": "surprised",
+            "confusion_count": 5
+        },
+        "neutral": {
+            "support": 19,
+            "correct": 14,
+            "accuracy_pct": 73.68,
+            "primary_confusion": "calm",
+            "confusion_count": 2
+        },
+        "sad": {
+            "support": 38,
+            "correct": 21,
+            "accuracy_pct": 55.26,
+            "primary_confusion": "fearful",
+            "confusion_count": 7
+        },
+        "surprised": {
+            "support": 39,
+            "correct": 33,
+            "accuracy_pct": 84.62,
+            "primary_confusion": "fearful",
+            "confusion_count": 4
+        }
+    }
+}

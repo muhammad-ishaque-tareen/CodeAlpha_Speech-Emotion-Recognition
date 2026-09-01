@@ -1,0 +1,38 @@
+MODEL EVALUATION REPORT: V2_class_weighted
+Model: D:\Speech-Emotion-Recognition\models\V2_class_weighted\best_cnn.keras
+Dataset: Held-Out Test (random_stratified) (288 samples)
+============================================================
+
+Test Accuracy:     69.44%
+Test Loss:         0.9077
+Macro F1:          0.6457
+Weighted F1:       0.6698
+Macro Precision:   0.7158
+Macro Recall:      0.6641
+
+Detailed Class Metrics:
+              precision    recall  f1-score   support
+
+       angry     0.8649    0.8421    0.8533        38
+        calm     0.6415    0.8947    0.7473        38
+     disgust     0.6863    0.9211    0.7865        38
+     fearful     0.5469    0.8974    0.6796        39
+       happy     0.9412    0.4103    0.5714        39
+     neutral     0.4444    0.2105    0.2857        19
+         sad     0.8571    0.3158    0.4615        38
+   surprised     0.7442    0.8205    0.7805        39
+
+    accuracy                         0.6944       288
+   macro avg     0.7158    0.6641    0.6457       288
+weighted avg     0.7340    0.6944    0.6698       288
+
+
+Confusion Matrix (Raw Counts):
+[[32  0  5  0  0  0  0  1]
+ [ 0 34  0  1  0  3  0  0]
+ [ 2  0 35  0  0  0  0  1]
+ [ 0  1  0 35  0  0  0  3]
+ [ 3  2  1 11 16  0  1  5]
+ [ 0  7  2  4  1  4  1  0]
+ [ 0  9  5  9  0  2 12  1]
+ [ 0  0  3  4  0  0  0 32]]

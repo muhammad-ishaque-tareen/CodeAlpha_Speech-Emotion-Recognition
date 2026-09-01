@@ -4,13 +4,15 @@ import matplotlib.pyplot as plt
 
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
+from sklearn.utils.class_weight import compute_class_weight
 
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import (
     Input,
     Conv2D,
     MaxPooling2D,
-    Flatten,
+    BatchNormalization,
+    GlobalAveragePooling2D,
     Dense,
     Dropout
 )
@@ -63,6 +65,29 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
+# ==========================================
+# Calculate class weights
+# ==========================================
+
+class_weights_array=compute_class_weight(
+    class_weight="balanced",
+    classes=np.unique(y_train),
+    y=y_train
+)
+
+class_weights=dict(
+    zip(
+        np.unique(y_train),
+        class_weights_array
+    )
+)
+print("\nClass weights:")
+for class_index, weight in class_weights.items():
+    print(
+        label_encoder.classes_[class_index],
+        "→",
+        round(weight, 4)
+    )
 
 # ==========================================
 # 4. Add channel dimension
@@ -77,52 +102,83 @@ print("X_test:", X_test.shape)
 
 
 # ==========================================
-# 5. Build CNN
+# 5. Build improved CNN
 # ==========================================
 
 model = Sequential([
 
     Input(shape=(40, 300, 1)),
 
+    # Block 1
     Conv2D(
         32,
         kernel_size=(3, 3),
+        padding="same",
         activation="relu"
     ),
 
-    MaxPooling2D(pool_size=(2, 2)),
+    BatchNormalization(),
 
+    MaxPooling2D(
+        pool_size=(2, 2)
+    ),
+
+    Dropout(0.2),
+
+
+    # Block 2
     Conv2D(
         64,
         kernel_size=(3, 3),
+        padding="same",
         activation="relu"
     ),
 
-    MaxPooling2D(pool_size=(2, 2)),
+    BatchNormalization(),
 
+    MaxPooling2D(
+        pool_size=(2, 2)
+    ),
+
+    Dropout(0.2),
+
+
+    # Block 3
     Conv2D(
         128,
         kernel_size=(3, 3),
+        padding="same",
         activation="relu"
     ),
 
-    MaxPooling2D(pool_size=(2, 2)),
+    BatchNormalization(),
 
-    Flatten(),
+    MaxPooling2D(
+        pool_size=(2, 2)
+    ),
 
+    Dropout(0.3),
+
+
+    # Reduce parameters
+    GlobalAveragePooling2D(),
+
+
+    # Fully connected layer
     Dense(
         128,
         activation="relu"
     ),
 
-    Dropout(0.3),
+    Dropout(0.4),
 
+
+    # Output layer
     Dense(
         8,
         activation="softmax"
     )
 ])
-
 
 # ==========================================
 # 6. Display model
@@ -153,7 +209,7 @@ early_stopping = EarlyStopping(
 )
 
 checkpoint = ModelCheckpoint(
-    "models/best_cnn.keras",
+    filepath="models/best_cnn.keras",
     monitor="val_loss",
     save_best_only=True
 )
@@ -169,6 +225,7 @@ history = model.fit(
     epochs=50,
     batch_size=32,
     validation_split=0.2,
+    class_weight=class_weights,
     callbacks=[
         early_stopping,
         checkpoint
@@ -199,7 +256,7 @@ plt.legend()
 
 plt.tight_layout()
 
-plt.savefig("results/accuracy_curve1.png")
+plt.savefig("results/accuracy_curve.png")
 
 plt.close()
 
@@ -227,7 +284,7 @@ plt.legend()
 
 plt.tight_layout()
 
-plt.savefig("results/loss_curve1.png")
+plt.savefig("results/loss_curve.png")
 
 plt.close()
 
@@ -251,7 +308,3 @@ print("Best validation loss:",
 
 print("Best model saved to:")
 print("models/best_cnn.keras")
-
-print("\nTraining graphs saved to:")
-print("results/accuracy_curve.png")
-print("results/loss_curve.png")

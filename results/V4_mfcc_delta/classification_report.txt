@@ -1,0 +1,38 @@
+MODEL EVALUATION REPORT: V4_mfcc_delta
+Model: D:\Speech-Emotion-Recognition\models\V4_mfcc_delta\best_cnn.keras
+Dataset: Held-Out Test (random_stratified) (288 samples)
+============================================================
+
+Test Accuracy:     63.19%
+Test Loss:         1.0873
+Macro F1:          0.6027
+Weighted F1:       0.6148
+Macro Precision:   0.6555
+Macro Recall:      0.6120
+
+Detailed Class Metrics:
+              precision    recall  f1-score   support
+
+       angry     0.8235    0.7368    0.7778        38
+        calm     0.7143    0.7895    0.7500        38
+     disgust     0.6977    0.7895    0.7407        38
+     fearful     0.4366    0.7949    0.5636        39
+       happy     0.6316    0.3077    0.4138        39
+     neutral     0.6000    0.3158    0.4138        19
+         sad     0.7059    0.3158    0.4364        38
+   surprised     0.6346    0.8462    0.7253        39
+
+    accuracy                         0.6319       288
+   macro avg     0.6555    0.6120    0.6027       288
+weighted avg     0.6583    0.6319    0.6148       288
+
+
+Confusion Matrix (Raw Counts):
+[[28  0  4  1  2  0  0  3]
+ [ 0 30  0  2  0  2  4  0]
+ [ 1  0 30  1  1  1  0  4]
+ [ 1  0  0 31  1  0  0  6]
+ [ 4  0  1 17 12  0  0  5]
+ [ 0  5  1  4  2  6  1  0]
+ [ 0  7  6 10  1  1 12  1]
+ [ 0  0  1  5  0  0  0 33]]

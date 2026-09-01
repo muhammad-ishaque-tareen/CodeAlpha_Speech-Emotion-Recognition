@@ -1,0 +1,38 @@
+MODEL EVALUATION REPORT: V6_tuning
+Model: D:\Speech-Emotion-Recognition\models\V6_tuning\best_cnn.keras
+Dataset: Held-Out Test (random_stratified) (288 samples)
+============================================================
+
+Test Accuracy:     67.01%
+Test Loss:         1.0055
+Macro F1:          0.6401
+Weighted F1:       0.6505
+Macro Precision:   0.7326
+Macro Recall:      0.6512
+
+Detailed Class Metrics:
+              precision    recall  f1-score   support
+
+       angry     0.8649    0.8421    0.8533        38
+        calm     0.7021    0.8684    0.7765        38
+     disgust     0.6471    0.8684    0.7416        38
+     fearful     0.4458    0.9487    0.6066        39
+       happy     0.9333    0.3590    0.5185        39
+     neutral     0.7000    0.3684    0.4828        19
+         sad     0.6923    0.2368    0.3529        38
+   surprised     0.8750    0.7179    0.7887        39
+
+    accuracy                         0.6701       288
+   macro avg     0.7326    0.6512    0.6401       288
+weighted avg     0.7349    0.6701    0.6505       288
+
+
+Confusion Matrix (Raw Counts):
+[[32  0  4  2  0  0  0  0]
+ [ 0 33  2  1  0  0  2  0]
+ [ 2  0 33  3  0  0  0  0]
+ [ 0  1  0 37  0  0  0  1]
+ [ 3  0  3 15 14  1  0  3]
+ [ 0  5  1  3  1  7  2  0]
+ [ 0  8  7 12  0  2  9  0]
+ [ 0  0  1 10  0  0  0 28]]

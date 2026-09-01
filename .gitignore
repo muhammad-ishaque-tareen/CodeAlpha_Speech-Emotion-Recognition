@@ -1,36 +1,42 @@
 # Virtual environment
 venv/
 .venv/
+env/
 
 # Python cache
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Jupyter
+# Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
-# IDE
+# IDE and OS files
 .vscode/
 .idea/
-
-# Environment variables
-.env
-
-# Dataset
-dataset/
-
-# Generated model files
-*.h5
-*.keras
-*.pkl
-
-# Keep final trained model
-!models/
-!models/best_cnn.keras
-
-# Large generated feature array
-X.npy
-
-# OS files
 .DS_Store
 Thumbs.db
+*.swp
+
+# Environment variables & secrets
+.env
+*.env
+*.pem
+*.key
+
+# Raw audio dataset (Users download or extract separately)
+dataset/
+
+# Intermediate large binary cache
+data/*.npz
+X.npy
+y.npy
+temp_recording.wav
+
+# Git tracking for models and results
+*.h5
+*.pkl
+!models/
+!models/**/*.keras
+!results/
+!docs/

@@ -1,0 +1,70 @@
+{
+    "model_name": "Final Speech Emotion Recognition CNN (V7)",
+    "model_path": "models/V7_final/final_model.keras",
+    "dataset": "RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song)",
+    "dataset_size": 1440,
+    "classes": [
+        "angry",
+        "calm",
+        "disgust",
+        "fearful",
+        "happy",
+        "neutral",
+        "sad",
+        "surprised"
+    ],
+    "feature_method": "3-Channel Dynamic Audio Features (MFCC + Delta + Delta-Delta)",
+    "feature_shape": [40, 300, 3],
+    "sample_rate": 48000,
+    "augmentation": "Training-only subtle noise injection, pitch shift, and time stretch",
+    "class_weighting": "Balanced scikit-learn inverse frequency class weighting",
+    "model_architecture": {
+        "type": "Regularized 3-Stage 2D-CNN with Global Average Pooling",
+        "blocks": [
+            "Conv2D(32, 3x3) -> BatchNorm -> ReLU -> MaxPool(2,2) -> Dropout(0.21)",
+            "Conv2D(64, 3x3) -> BatchNorm -> ReLU -> MaxPool(2,2) -> Dropout(0.25)",
+            "Conv2D(128, 3x3) -> BatchNorm -> ReLU -> MaxPool(2,2) -> Dropout(0.30)",
+            "GlobalAveragePooling2D()",
+            "Dense(128, L2=1e-4) -> ReLU -> Dropout(0.39)",
+            "Dense(8, Softmax)"
+        ],
+        "parameter_count": 110952,
+        "parameter_reduction_vs_baseline_pct": 97.96
+    },
+    "metrics_random_stratified_test": {
+        "test_samples": 288,
+        "test_accuracy_pct": 75.35,
+        "macro_f1": 0.7475,
+        "weighted_f1": 0.7521,
+        "macro_precision": 0.7538,
+        "macro_recall": 0.7519,
+        "best_validation_accuracy_pct": 77.49,
+        "test_loss": 0.8155,
+        "per_class_f1": {
+            "angry": 0.9333,
+            "disgust": 0.8108,
+            "happy": 0.8000,
+            "surprised": 0.7765,
+            "fearful": 0.7556,
+            "neutral": 0.6829,
+            "calm": 0.6377,
+            "sad": 0.5833
+        }
+    },
+    "metrics_speaker_independent_test": {
+        "test_samples": 300,
+        "test_actors": ["Actor_01", "Actor_09", "Actor_12", "Actor_17", "Actor_19"],
+        "test_accuracy_pct": 85.67,
+        "macro_f1": 0.8584,
+        "weighted_f1": 0.8580,
+        "test_loss": 0.5690
+    },
+    "comparison_vs_v1_baseline": {
+        "baseline_test_accuracy_pct": 47.57,
+        "baseline_macro_f1": 0.4768,
+        "final_test_accuracy_pct": 75.35,
+        "final_macro_f1": 0.7475,
+        "accuracy_improvement_pct": 27.78,
+        "macro_f1_improvement": 0.2707
+    }
+}

@@ -1,0 +1,38 @@
+MODEL EVALUATION REPORT: V5_speaker_independent
+Model: models/V5_augmentation/best_cnn.keras
+Dataset: Test Set (300 samples)
+============================================================
+
+Test Accuracy:     85.67%
+Test Loss:         0.5690
+Macro F1:          0.8584
+Weighted F1:       0.8580
+Macro Precision:   0.8669
+Macro Recall:      0.8625
+
+Detailed Class Metrics:
+              precision    recall  f1-score   support
+
+       angry     1.0000    0.9000    0.9474        40
+        calm     1.0000    0.7000    0.8235        40
+     disgust     0.9000    0.9000    0.9000        40
+     fearful     0.7917    0.9500    0.8636        40
+       happy     0.9722    0.8750    0.9211        40
+     neutral     0.7917    0.9500    0.8636        20
+         sad     0.7174    0.8250    0.7674        40
+   surprised     0.7619    0.8000    0.7805        40
+
+    accuracy                         0.8567       300
+   macro avg     0.8669    0.8625    0.8584       300
+weighted avg     0.8719    0.8567    0.8580       300
+
+
+Confusion Matrix (Raw Counts):
+[[36  0  2  0  0  0  1  1]
+ [ 0 28  0  2  0  3  6  1]
+ [ 0  0 36  0  0  0  2  2]
+ [ 0  0  0 38  0  0  0  2]
+ [ 0  0  0  1 35  0  1  3]
+ [ 0  0  0  0  0 19  1  0]
+ [ 0  0  0  4  1  1 33  1]
+ [ 0  0  2  3  0  1  2 32]]

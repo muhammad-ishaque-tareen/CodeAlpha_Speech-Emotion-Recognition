@@ -1,0 +1,52 @@
+{
+    "total_files": 1440,
+    "valid_files": 1440,
+    "corrupted_files": [],
+    "sample_rate_distribution": {
+        "48000": 1440
+    },
+    "channel_distribution": {
+        "1": 1435,
+        "2": 5
+    },
+    "duration_stats": {
+        "min_seconds": 2.9362708333333334,
+        "max_seconds": 5.2719375,
+        "mean_seconds": 3.7006648148148145,
+        "median_seconds": 3.6703333333333332,
+        "std_seconds": 0.3365587103688152
+    },
+    "emotion_distribution": {
+        "neutral": 96,
+        "calm": 192,
+        "happy": 192,
+        "sad": 192,
+        "angry": 192,
+        "fearful": 192,
+        "disgust": 192,
+        "surprised": 192
+    },
+    "gender_distribution": {
+        "male": 720,
+        "female": 720
+    },
+    "actor_count": 24,
+    "features": {
+        "X_shape": [
+            1440,
+            40,
+            300
+        ],
+        "y_shape": [
+            1440
+        ],
+        "X_dtype": "float32",
+        "y_dtype": "<U9",
+        "has_nan": false,
+        "has_inf": false,
+        "min_val": -1085.479736328125,
+        "max_val": 280.1737060546875,
+        "mean_val": -14.287181854248047,
+        "std_val": 99.88170623779297
+    }
+}

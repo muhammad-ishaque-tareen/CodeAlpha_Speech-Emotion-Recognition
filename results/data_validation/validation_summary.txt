@@ -1,0 +1,14 @@
+RAVDESS SPEECH DATASET QUALITY & INTEGRITY AUDIT SUMMARY
+============================================================
+Total audio files:     1440
+Valid files:           1440
+Corrupted files:       0
+Actors:                24 (Actor_01 to Actor_24)
+Audio Sample Rate:     48000 Hz
+Duration range:        2.94s - 5.27s (Mean: 3.70s)
+Classes (8):           ['angry', 'calm', 'disgust', 'fearful', 'happy', 'neutral', 'sad', 'surprised']
+Emotion distribution:  {'neutral': 96, 'calm': 192, 'happy': 192, 'sad': 192, 'angry': 192, 'fearful': 192, 'disgust': 192, 'surprised': 192}
+Gender distribution:   {'male': 720, 'female': 720}
+Feature tensor shape:  [1440, 40, 300]
+Label array shape:     [1440]
+Numerical checks:      NaN=False, Inf=False

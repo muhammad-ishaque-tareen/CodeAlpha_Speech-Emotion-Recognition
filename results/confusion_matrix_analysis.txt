@@ -1,0 +1,32 @@
+SPEECH EMOTION RECOGNITION - CONFUSION MATRIX DIAGNOSTIC ANALYSIS
+=================================================================
+
+Model Version:       V7_final
+Total Test Samples:  288
+Overall Accuracy:    75.35%
+Total Errors:        71
+
+TOP 10 MISCLASSIFICATION PAIRS:
+---------------------------------------------
+ 1. True: calm       -> Pred: sad        | Count:  9 (23.68%)
+ 2. True: sad        -> Pred: fearful    | Count:  7 (18.42%)
+ 3. True: happy      -> Pred: surprised  | Count:  5 (12.82%)
+ 4. True: sad        -> Pred: calm       | Count:  5 (13.16%)
+ 5. True: calm       -> Pred: neutral    | Count:  4 (10.53%)
+ 6. True: fearful    -> Pred: surprised  | Count:  4 (10.26%)
+ 7. True: surprised  -> Pred: fearful    | Count:  4 (10.26%)
+ 8. True: angry      -> Pred: disgust    | Count:  3 (7.89%)
+ 9. True: happy      -> Pred: fearful    | Count:  3 (7.69%)
+10. True: calm       -> Pred: fearful    | Count:  2 (5.26%)
+
+
+PER-CLASS CONFUSION BREAKDOWN:
+---------------------------------------------
+angry      | Acc:  92.1% | Primary Confusion: -> disgust (3 times)
+calm       | Acc:  57.9% | Primary Confusion: -> sad (9 times)
+disgust    | Acc:  79.0% | Primary Confusion: -> angry (2 times)
+fearful    | Acc:  87.2% | Primary Confusion: -> surprised (4 times)
+happy      | Acc:  71.8% | Primary Confusion: -> surprised (5 times)
+neutral    | Acc:  73.7% | Primary Confusion: -> calm (2 times)
+sad        | Acc:  55.3% | Primary Confusion: -> fearful (7 times)
+surprised  | Acc:  84.6% | Primary Confusion: -> fearful (4 times)

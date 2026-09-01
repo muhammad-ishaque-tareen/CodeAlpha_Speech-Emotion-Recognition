@@ -1,0 +1,38 @@
+MODEL EVALUATION REPORT: V1_baseline
+Model: models/V1_baseline/best_cnn.keras
+Dataset: Test Set (288 samples)
+============================================================
+
+Test Accuracy:     47.57%
+Test Loss:         1.5113
+Macro F1:          0.4768
+Weighted F1:       0.4727
+Macro Precision:   0.4902
+Macro Recall:      0.4960
+
+Detailed Class Metrics:
+              precision    recall  f1-score   support
+
+       angry     0.6047    0.6842    0.6420        38
+        calm     0.5250    0.5526    0.5385        38
+     disgust     0.4839    0.3947    0.4348        38
+     fearful     0.4524    0.4872    0.4691        39
+       happy     0.4000    0.3590    0.3784        39
+     neutral     0.4054    0.7895    0.5357        19
+         sad     0.3000    0.3158    0.3077        38
+   surprised     0.7500    0.3846    0.5085        39
+
+    accuracy                         0.4757       288
+   macro avg     0.4902    0.4960    0.4768       288
+weighted avg     0.4962    0.4757    0.4727       288
+
+
+Confusion Matrix (Raw Counts):
+[[26  2  2  2  4  0  2  0]
+ [ 0 21  1  0  0  8  8  0]
+ [ 4  5 15  3  3  4  3  1]
+ [ 4  3  3 19  3  0  6  1]
+ [ 5  0  0  9 14  3  5  3]
+ [ 0  1  0  0  0 15  3  0]
+ [ 1  7  6  2  4  6 12  0]
+ [ 3  1  4  7  7  1  1 15]]

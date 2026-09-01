@@ -1,0 +1,38 @@
+MODEL EVALUATION REPORT: V7_final
+Model: models/V7_final/final_model.keras
+Dataset: Test Set (288 samples)
+============================================================
+
+Test Accuracy:     75.35%
+Test Loss:         0.8155
+Macro F1:          0.7475
+Weighted F1:       0.7521
+Macro Precision:   0.7538
+Macro Recall:      0.7519
+
+Detailed Class Metrics:
+              precision    recall  f1-score   support
+
+       angry     0.9459    0.9211    0.9333        38
+        calm     0.7097    0.5789    0.6377        38
+     disgust     0.8333    0.7895    0.8108        38
+     fearful     0.6667    0.8718    0.7556        39
+       happy     0.9032    0.7179    0.8000        39
+     neutral     0.6364    0.7368    0.6829        19
+         sad     0.6176    0.5526    0.5833        38
+   surprised     0.7174    0.8462    0.7765        39
+
+    accuracy                         0.7535       288
+   macro avg     0.7538    0.7519    0.7475       288
+weighted avg     0.7616    0.7535    0.7521       288
+
+
+Confusion Matrix (Raw Counts):
+[[35  0  3  0  0  0  0  0]
+ [ 0 22  0  2  0  4  9  1]
+ [ 2  2 30  1  1  0  0  2]
+ [ 0  0  0 34  1  0  0  4]
+ [ 0  0  0  3 28  2  1  5]
+ [ 0  2  0  0  1 14  2  0]
+ [ 0  5  2  7  0  2 21  1]
+ [ 0  0  1  4  0  0  1 33]]

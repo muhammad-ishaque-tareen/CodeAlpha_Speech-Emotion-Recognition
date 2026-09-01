@@ -1,0 +1,10 @@
+version,experiment,features,architecture,augmentation,class_weight,epochs,batch_size,learning_rate,test_accuracy,macro_f1,weighted_f1,best_val_accuracy,best_val_loss,notes
+V1,Baseline CNN (Random Split),MFCC (40),Original CNN (GAP + Dense128),None,Balanced (y_train),50,32,0.001,0.4757,0.4768,0.4727,0.5931,1.5113,Original baseline model evaluated on 20% stratified test set
+V1_spk,Baseline CNN (Speaker-Indep),MFCC (40),Original CNN (GAP + Dense128),None,Balanced (y_train),50,32,0.001,0.6100,0.6110,0.6089,0.5931,1.1063,Original baseline model evaluated on unseen actor group test set
+V2_class_weighted,Unweighted Baseline Comparison,mfcc,baseline,False,None,42,32,0.001,0.6944,0.6457,0.6698,0.6797,0.9395,Evaluates baseline without class weighting to quantify class imbalance impact
+V3_improved_cnn,Improved 4-Stage Regularized CNN,mfcc,improved,False,Balanced,12,32,0.001,0.184,0.097,0.1032,0.1948,2.0004,"4-block progressive CNN with BatchNorm, GAP, L2 weight decay, and balanced class weights"
+V4_mfcc_delta,MFCC + Delta + Delta2 (3 channels),mfcc_deltas,improved,False,Balanced,50,32,0.001,0.6319,0.6027,0.6148,0.632,1.0877,"3-channel dynamic features (MFCC, Delta, Delta-Delta) on improved regularized CNN"
+V5_augmentation,MFCC+Delta2 with Data Augmentation,mfcc_deltas,improved,True,Balanced,35,32,0.001,0.7535,0.7475,0.7521,0.7749,0.7207,Training-only audio feature augmentation on 3-channel dynamic features
+V6_tuning,Fine-Tuned Regularized SER CNN,mfcc_deltas,improved,True,Balanced,37,16,0.0005,0.6701,0.6401,0.6505,0.6623,1.0001,"Tuned learning rate (5e-4), batch size 16, dropout 0.35 with 3-ch features and augmentation"
+V5_spk,Augmented 3-ch CNN (Speaker-Indep),mfcc_deltas,improved,True,Balanced,35,32,0.001,0.8567,0.8584,0.858,0.7749,0.7207,"Evaluated on unseen speaker group test set (Actors 01, 09, 12, 17, 19)"
+V7_final,Final Selected Champion Model,mfcc_deltas,improved,True,Balanced,35,32,0.001,0.7535,0.7475,0.7521,0.7749,0.7207,Selected production model with 3-channel dynamic features and regularized GAP architecture

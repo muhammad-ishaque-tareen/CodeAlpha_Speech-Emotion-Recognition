@@ -1,0 +1,146 @@
+{
+    "version": "V5_speaker_independent",
+    "model_path": "models/V5_augmentation/best_cnn.keras",
+    "test_samples": 300,
+    "test_loss": 0.569,
+    "test_accuracy": 0.8567,
+    "test_accuracy_pct": 85.67,
+    "macro_f1": 0.8584,
+    "weighted_f1": 0.858,
+    "macro_precision": 0.8669,
+    "macro_recall": 0.8625,
+    "weighted_precision": 0.8719,
+    "weighted_recall": 0.8567,
+    "confusion_matrix": [
+        [
+            36,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            1
+        ],
+        [
+            0,
+            28,
+            0,
+            2,
+            0,
+            3,
+            6,
+            1
+        ],
+        [
+            0,
+            0,
+            36,
+            0,
+            0,
+            0,
+            2,
+            2
+        ],
+        [
+            0,
+            0,
+            0,
+            38,
+            0,
+            0,
+            0,
+            2
+        ],
+        [
+            0,
+            0,
+            0,
+            1,
+            35,
+            0,
+            1,
+            3
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            0,
+            19,
+            1,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            4,
+            1,
+            1,
+            33,
+            1
+        ],
+        [
+            0,
+            0,
+            2,
+            3,
+            0,
+            1,
+            2,
+            32
+        ]
+    ],
+    "per_class_metrics": {
+        "angry": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1_score": 0.9474,
+            "support": 40
+        },
+        "calm": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1_score": 0.8235,
+            "support": 40
+        },
+        "disgust": {
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1_score": 0.9,
+            "support": 40
+        },
+        "fearful": {
+            "precision": 0.7917,
+            "recall": 0.95,
+            "f1_score": 0.8636,
+            "support": 40
+        },
+        "happy": {
+            "precision": 0.9722,
+            "recall": 0.875,
+            "f1_score": 0.9211,
+            "support": 40
+        },
+        "neutral": {
+            "precision": 0.7917,
+            "recall": 0.95,
+            "f1_score": 0.8636,
+            "support": 20
+        },
+        "sad": {
+            "precision": 0.7174,
+            "recall": 0.825,
+            "f1_score": 0.7674,
+            "support": 40
+        },
+        "surprised": {
+            "precision": 0.7619,
+            "recall": 0.8,
+            "f1_score": 0.7805,
+            "support": 40
+        }
+    }
+}
